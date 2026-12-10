@@ -11,13 +11,13 @@ terraform {
 
 # Credentials come from the AWS_PROFILE environment variable, never from this file.
 provider "aws" {
-  # Hardcoded on purpose for now. Lesson 3 turns this into a variable.
-  region = "us-east-1"
+  region = var.aws_region
 
   default_tags {
     tags = {
-      ManagedBy = "terraform"
-      Course    = "terraform-fundamentals"
+      ManagedBy   = "terraform"
+      Course      = "terraform-fundamentals"
+      Environment = var.environment
     }
   }
 }
