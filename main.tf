@@ -19,6 +19,14 @@ data "aws_ami" "al2023" {
   }
 }
 
+# A check block warns but never blocks: plan and apply still succeed if it fails.
+check "ami_is_recent" {
+  assert {
+    condition     = timecmp(data.aws_ami.al2023.creation_date, timeadd(plantimestamp(), "-2160h")) > 0
+    error_message = "The newest Amazon Linux 2023 AMI found is over 90 days old (${data.aws_ami.al2023.creation_date}). Check the AMI filter."
+  }
+}
+
 # Who and where Terraform is running as: shown in outputs as a sanity check.
 data "aws_caller_identity" "current" {}
 

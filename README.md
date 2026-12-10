@@ -31,7 +31,7 @@ git checkout lesson-03-end     # see the finished result
 | 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | `lesson-07-start` / `lesson-07-end` |
 | 8 | [Testing Terraform](lessons/08-testing.md) | `lesson-08-start` / `lesson-08-end` |
 | 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | `lesson-09-start` / `lesson-09-end` |
-| 10 | [Policy as code](lessons/10-policy-as-code.md) | — |
+| 10 | [Policy as code](lessons/10-policy-as-code.md) | `lesson-10-start` / `lesson-10-end` |
 | 11 | [Multi-environment patterns](lessons/11-multi-environment.md) | — |
 | 12 | [Debugging drift & state corruption + wrap-up](lessons/12-drift-and-wrap-up.md) | — |
 

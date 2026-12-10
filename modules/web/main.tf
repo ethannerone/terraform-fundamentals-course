@@ -59,4 +59,12 @@ resource "aws_instance" "this" {
   tags = {
     Name = "${var.name_prefix}-web"
   }
+
+  lifecycle {
+    # Checked after the instance exists: catches a subnet that doesn't hand out public IPs.
+    postcondition {
+      condition     = self.public_ip != null && self.public_ip != ""
+      error_message = "The web server has no public IP. Is subnet ${var.subnet_id} a public subnet (map_public_ip_on_launch)?"
+    }
+  }
 }

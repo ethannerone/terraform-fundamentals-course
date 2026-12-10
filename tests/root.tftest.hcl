@@ -12,8 +12,9 @@ mock_provider "aws" {
   override_data {
     target = data.aws_ami.al2023
     values = {
-      id   = "ami-0123456789abcdef0"
-      name = "al2023-ami-2023.0.0-kernel-6.1-x86_64"
+      id            = "ami-0123456789abcdef0"
+      name          = "al2023-ami-2023.0.0-kernel-6.1-x86_64"
+      creation_date = "2099-01-01T00:00:00.000Z" # far future, so the ami_is_recent check passes
     }
   }
 
@@ -81,4 +82,19 @@ run "rejects_a_bad_project_name" {
   }
 
   expect_failures = [var.project_name]
+}
+
+run "warns_about_an_old_ami" {
+  command = plan
+
+  override_data {
+    target = data.aws_ami.al2023
+    values = {
+      id            = "ami-0123456789abcdef0"
+      name          = "al2023-ami-2023.0.0-kernel-6.1-x86_64"
+      creation_date = "2020-01-01T00:00:00.000Z"
+    }
+  }
+
+  expect_failures = [check.ami_is_recent]
 }

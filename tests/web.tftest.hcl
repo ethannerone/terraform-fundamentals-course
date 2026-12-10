@@ -58,3 +58,20 @@ run "rejects_a_malformed_ami_id" {
 
   expect_failures = [var.ami_id]
 }
+
+run "fails_without_a_public_ip" {
+  state_key = "no_public_ip" # fresh state: the earlier runs' instance would otherwise be reused
+
+  module {
+    source = "./modules/web"
+  }
+
+  override_resource {
+    target = aws_instance.this
+    values = {
+      public_ip = ""
+    }
+  }
+
+  expect_failures = [aws_instance.this]
+}
