@@ -21,21 +21,21 @@ git checkout lesson-03-end     # see the finished result
 ## Lesson index
 
 | # | Lesson | Tags |
-|---|--------|------|
-| 1 | Course & environment setup | `lesson-01-start` / `lesson-01-end` |
-| 2 | Terraform fundamentals: providers, resources, plan/apply | — |
-| 3 | Variables, outputs, and locals | — |
-| 4 | State management deep dive | — |
-| 5 | Writing your first reusable module | — |
-| 6 | Module composition & versioning | — |
-| 7 | Data sources & the dependency graph | — |
-| 8 | Testing Terraform | — |
-| 9 | CI/CD for Terraform | — |
-| 10 | Policy as code | — |
-| 11 | Multi-environment patterns | — |
-| 12 | Debugging drift & state corruption + wrap-up | — |
+|---|---|---|
+| 1 | [Course & environment setup](lessons/01-course-setup.md) | `lesson-01-start` / `lesson-01-end` |
+| 2 | [Terraform fundamentals: providers, resources, plan/apply](lessons/02-providers-resources.md) | — |
+| 3 | [Variables, outputs, and locals](lessons/03-variables-outputs-locals.md) | — |
+| 4 | [State management deep dive](lessons/04-state.md) | — |
+| 5 | [Writing your first reusable module](lessons/05-first-module.md) | — |
+| 6 | [Module composition & versioning](lessons/06-module-composition.md) | — |
+| 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | — |
+| 8 | [Testing Terraform](lessons/08-testing.md) | — |
+| 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | — |
+| 10 | [Policy as code](lessons/10-policy-as-code.md) | — |
+| 11 | [Multi-environment patterns](lessons/11-multi-environment.md) | — |
+| 12 | [Debugging drift & state corruption + wrap-up](lessons/12-drift-and-wrap-up.md) | — |
 
-Tags are added lesson by lesson as the course is produced.
+Each lesson has a written guide in [`lessons/`](lessons/). Tags are added lesson by lesson as the course is produced.
 
 ## Requirements
 
