@@ -42,13 +42,13 @@ terraform plan
 Coming from lesson 4's applied state, the plan should be:
 
 ```
-# module.vpc.aws_vpc.this will be updated in-place
-  # (moved from aws_vpc.main)
+# aws_vpc.main has moved to module.vpc.aws_vpc.this
+# aws_subnet.public["a"] has moved to module.vpc.aws_subnet.public["a"]
 ...
 Plan: 0 to add, 0 to change, 0 to destroy.
 ```
 
-(The plan might show in-place tag updates if something drifted, but it must show **0 to destroy**.) If you see `must be replaced` on the VPC, a `moved` block is missing or has a typo. Stop and fix it before you apply.
+(If something drifted, a resource may also show an in-place update with a `(moved from ...)` note, but the plan must show **0 to destroy**.) If you see `must be replaced` on the VPC, a `moved` block is missing or has a typo. Stop and fix it before you apply.
 
 The course checks this without AWS: a state file with lesson 3 and lesson 4 addresses is planned against this code with credentials skipped, and both come out with nothing destroyed.
 

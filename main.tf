@@ -11,6 +11,18 @@ module "vpc" {
   public_subnets = var.public_subnets
 }
 
+# Composition: the web module is wired to the vpc module purely through outputs and inputs.
+# Neither module knows the other exists.
+module "web" {
+  source = "./modules/web"
+
+  name_prefix   = local.name_prefix
+  vpc_id        = module.vpc.vpc_id
+  subnet_id     = module.vpc.public_subnet_ids["a"]
+  ami_id        = var.web_ami_id
+  instance_type = var.web_instance_type
+}
+
 # ---------------------------------------------------------------------------
 # Refactoring history. Each block maps an old address to its new one so that
 # existing infrastructure is moved in state, never destroyed and re-created.

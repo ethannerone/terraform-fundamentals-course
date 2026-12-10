@@ -27,7 +27,7 @@ git checkout lesson-03-end     # see the finished result
 | 3 | [Variables, outputs, and locals](lessons/03-variables-outputs-locals.md) | `lesson-03-start` / `lesson-03-end` |
 | 4 | [State management deep dive](lessons/04-state.md) | `lesson-04-start` / `lesson-04-end` |
 | 5 | [Writing your first reusable module](lessons/05-first-module.md) | `lesson-05-start` / `lesson-05-end` |
-| 6 | [Module composition & versioning](lessons/06-module-composition.md) | — |
+| 6 | [Module composition & versioning](lessons/06-module-composition.md) | `lesson-06-start` / `lesson-06-end` |
 | 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | — |
 | 8 | [Testing Terraform](lessons/08-testing.md) | — |
 | 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | — |
