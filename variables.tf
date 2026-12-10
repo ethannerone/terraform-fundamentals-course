@@ -49,10 +49,6 @@ variable "public_subnets" {
   }
 }
 
-variable "web_ami_id" {
-  description = "AMI for the web server (Amazon Linux 2023). No default: AMI IDs differ per region and change over time."
-  type        = string
-}
 
 variable "web_instance_type" {
   description = "EC2 instance type for the web server."

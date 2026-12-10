@@ -9,8 +9,8 @@ output "vpc_cidr" {
 }
 
 output "public_subnet_ids" {
-  description = "IDs of the public subnets, keyed like var.public_subnets."
-  value       = { for key, subnet in aws_subnet.public : key => subnet.id }
+  description = "IDs of the public subnets, keyed like var.public_subnets. Read through the route table associations, so anything using an ID waits until that subnet can reach the internet."
+  value       = { for key, assoc in aws_route_table_association.public : key => assoc.subnet_id }
 }
 
 output "internet_gateway_id" {

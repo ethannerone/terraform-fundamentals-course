@@ -17,3 +17,13 @@ output "web_url" {
   description = "URL of the web server. Allow a minute after apply for nginx to install."
   value       = "http://${module.web.public_ip}"
 }
+
+output "deployed_to" {
+  description = "AWS account and region this state manages. Check it before every apply."
+  value       = "${data.aws_caller_identity.current.account_id} / ${data.aws_region.current.region}"
+}
+
+output "web_ami" {
+  description = "AMI the web server was planned with."
+  value       = "${data.aws_ami.al2023.name} (${data.aws_ami.al2023.id})"
+}

@@ -28,7 +28,7 @@ git checkout lesson-03-end     # see the finished result
 | 4 | [State management deep dive](lessons/04-state.md) | `lesson-04-start` / `lesson-04-end` |
 | 5 | [Writing your first reusable module](lessons/05-first-module.md) | `lesson-05-start` / `lesson-05-end` |
 | 6 | [Module composition & versioning](lessons/06-module-composition.md) | `lesson-06-start` / `lesson-06-end` |
-| 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | — |
+| 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | `lesson-07-start` / `lesson-07-end` |
 | 8 | [Testing Terraform](lessons/08-testing.md) | — |
 | 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | — |
 | 10 | [Policy as code](lessons/10-policy-as-code.md) | — |

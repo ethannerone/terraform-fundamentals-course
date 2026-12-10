@@ -1,3 +1,8 @@
+# Which AZs this account can actually use in the provider's region.
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
 resource "aws_vpc" "this" {
   cidr_block           = var.cidr_block
   enable_dns_support   = true
@@ -26,6 +31,13 @@ resource "aws_subnet" "public" {
 
   tags = {
     Name = "${var.name_prefix}-public-${each.key}"
+  }
+
+  lifecycle {
+    precondition {
+      condition     = contains(data.aws_availability_zones.available.names, each.value.az)
+      error_message = "Subnet \"${each.key}\" uses AZ ${each.value.az}, which is not available here. Available: ${join(", ", data.aws_availability_zones.available.names)}."
+    }
   }
 }
 

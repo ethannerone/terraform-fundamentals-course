@@ -3,6 +3,27 @@ locals {
   name_prefix = "${var.project_name}-${var.environment}"
 }
 
+# The newest Amazon Linux 2023 AMI published by Amazon in the current region.
+data "aws_ami" "al2023" {
+  most_recent = true
+  owners      = ["amazon"]
+
+  filter {
+    name   = "name"
+    values = ["al2023-ami-2023.*-x86_64"]
+  }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
+}
+
+# Who and where Terraform is running as: shown in outputs as a sanity check.
+data "aws_caller_identity" "current" {}
+
+data "aws_region" "current" {}
+
 module "vpc" {
   source = "./modules/vpc"
 
@@ -19,7 +40,7 @@ module "web" {
   name_prefix   = local.name_prefix
   vpc_id        = module.vpc.vpc_id
   subnet_id     = module.vpc.public_subnet_ids["a"]
-  ami_id        = var.web_ami_id
+  ami_id        = data.aws_ami.al2023.id
   instance_type = var.web_instance_type
 }
 
