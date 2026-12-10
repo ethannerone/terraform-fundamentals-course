@@ -21,14 +21,16 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-resource "aws_subnet" "public_a" {
+resource "aws_subnet" "public" {
+  for_each = var.public_subnets
+
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = var.public_subnet_cidr
-  availability_zone       = var.availability_zone
+  cidr_block              = each.value.cidr
+  availability_zone       = each.value.az
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${local.name_prefix}-public-a"
+    Name = "${local.name_prefix}-public-${each.key}"
   }
 }
 
@@ -45,7 +47,22 @@ resource "aws_route_table" "public" {
   }
 }
 
-resource "aws_route_table_association" "public_a" {
-  subnet_id      = aws_subnet.public_a.id
+resource "aws_route_table_association" "public" {
+  for_each = aws_subnet.public
+
+  subnet_id      = each.value.id
   route_table_id = aws_route_table.public.id
+}
+
+# Lesson 4 refactor: the single subnet became one entry of a for_each map.
+# These blocks tell Terraform it's the same object under a new address,
+# so existing infrastructure is moved in state instead of destroyed and re-created.
+moved {
+  from = aws_subnet.public_a
+  to   = aws_subnet.public["a"]
+}
+
+moved {
+  from = aws_route_table_association.public_a
+  to   = aws_route_table_association.public["a"]
 }

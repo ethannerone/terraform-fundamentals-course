@@ -8,7 +8,7 @@ output "vpc_cidr" {
   value       = aws_vpc.main.cidr_block
 }
 
-output "public_subnet_id" {
-  description = "ID of the public subnet."
-  value       = aws_subnet.public_a.id
+output "public_subnet_ids" {
+  description = "IDs of the public subnets, keyed like var.public_subnets."
+  value       = { for key, subnet in aws_subnet.public : key => subnet.id }
 }

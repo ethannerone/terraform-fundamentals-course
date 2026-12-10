@@ -25,7 +25,7 @@ git checkout lesson-03-end     # see the finished result
 | 1 | [Course & environment setup](lessons/01-course-setup.md) | `lesson-01-start` / `lesson-01-end` |
 | 2 | [Terraform fundamentals: providers, resources, plan/apply](lessons/02-providers-resources.md) | `lesson-02-start` / `lesson-02-end` |
 | 3 | [Variables, outputs, and locals](lessons/03-variables-outputs-locals.md) | `lesson-03-start` / `lesson-03-end` |
-| 4 | [State management deep dive](lessons/04-state.md) | — |
+| 4 | [State management deep dive](lessons/04-state.md) | `lesson-04-start` / `lesson-04-end` |
 | 5 | [Writing your first reusable module](lessons/05-first-module.md) | — |
 | 6 | [Module composition & versioning](lessons/06-module-composition.md) | — |
 | 7 | [Data sources & the dependency graph](lessons/07-data-sources.md) | — |

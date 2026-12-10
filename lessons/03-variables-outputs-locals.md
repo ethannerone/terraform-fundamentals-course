@@ -31,13 +31,12 @@ validation {
 
 Try `terraform plan -var environment=qa`. It fails before Terraform calls AWS.
 
-**Where values come from**, from lowest to highest priority:
+**Where values come from.** When the same variable is set in several places, the later source in this list wins:
 
 1. The `default` in `variables.tf`
-2. `terraform.tfvars` and `*.auto.tfvars`, loaded automatically
-3. `-var-file=...` on the command line
-4. `-var name=value` on the command line
-5. `TF_VAR_name` environment variables (lowest of the explicit ones, above defaults; see the [docs](https://developer.hashicorp.com/terraform/language/values/variables#variable-definition-precedence) for the exact order)
+2. `TF_VAR_name` environment variables
+3. `terraform.tfvars`, then `*.auto.tfvars` (in alphabetical order)
+4. `-var` and `-var-file` on the command line, in the order you give them
 
 `.gitignore` excludes `*.tfvars` because real ones often end up holding secrets. `example.tfvars` is the one allowed exception: copy it to `terraform.tfvars` and edit it there.
 

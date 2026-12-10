@@ -26,3 +26,6 @@ terraform.rc
 .DS_Store
 .vscode/
 .idea/
+
+# Backend settings with account-specific names
+backend.hcl

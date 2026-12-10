@@ -37,14 +37,14 @@ variable "vpc_cidr" {
   }
 }
 
-variable "public_subnet_cidr" {
-  description = "CIDR block for the public subnet. Must sit inside vpc_cidr."
-  type        = string
-  default     = "10.0.1.0/24"
-}
-
-variable "availability_zone" {
-  description = "Availability zone for the public subnet."
-  type        = string
-  default     = "us-east-1a"
+variable "public_subnets" {
+  description = "Public subnets to create, keyed by a short name that never changes (it is part of the resource address)."
+  type = map(object({
+    cidr = string
+    az   = string
+  }))
+  default = {
+    a = { cidr = "10.0.1.0/24", az = "us-east-1a" }
+    b = { cidr = "10.0.2.0/24", az = "us-east-1b" }
+  }
 }
