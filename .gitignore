@@ -11,7 +11,6 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
-.terraform.lock.hcl
 
 # Variable files that may contain real values
 *.tfvars
