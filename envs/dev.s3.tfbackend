@@ -1,0 +1,2 @@
+# dev keeps the key used since lesson 4, so existing state needs no migration.
+key = "terraform-fundamentals/terraform.tfstate"

@@ -16,6 +16,7 @@ terraform.rc
 *.tfvars
 *.tfvars.json
 !example.tfvars
+!envs/*.tfvars
 
 # Env / secrets
 .env

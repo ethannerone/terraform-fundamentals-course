@@ -32,7 +32,7 @@ git checkout lesson-03-end     # see the finished result
 | 8 | [Testing Terraform](lessons/08-testing.md) | `lesson-08-start` / `lesson-08-end` |
 | 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | `lesson-09-start` / `lesson-09-end` |
 | 10 | [Policy as code](lessons/10-policy-as-code.md) | `lesson-10-start` / `lesson-10-end` |
-| 11 | [Multi-environment patterns](lessons/11-multi-environment.md) | — |
+| 11 | [Multi-environment patterns](lessons/11-multi-environment.md) | `lesson-11-start` / `lesson-11-end` |
 | 12 | [Debugging drift & state corruption + wrap-up](lessons/12-drift-and-wrap-up.md) | — |
 
 Each lesson has a written guide in [`lessons/`](lessons/). Tags are added lesson by lesson as the course is produced.

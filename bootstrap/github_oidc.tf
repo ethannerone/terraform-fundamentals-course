@@ -29,13 +29,15 @@ data "aws_iam_policy_document" "github_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
-    # Only pull request plans and jobs in the "sandbox" environment, from this one repository.
+    # Only pull request plans and jobs in the "sandbox" (dev) or "production" (prod, lesson 11)
+    # environments, from this one repository.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
         "repo:${var.github_repository}:pull_request",
         "repo:${var.github_repository}:environment:sandbox",
+        "repo:${var.github_repository}:environment:production",
       ]
     }
   }

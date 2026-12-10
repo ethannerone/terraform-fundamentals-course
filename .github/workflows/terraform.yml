@@ -51,7 +51,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # avoids rate limits when tflint downloads its plugin
 
       - name: Test
-        run: terraform test
+        run: |
+          terraform test
+          for f in envs/*.tfvars; do
+            echo "::group::root tests with $f"
+            terraform test -filter=tests/root.tftest.hcl -var-file="$f"
+            echo "::endgroup::"
+          done
 
       - name: Policy unit tests
         run: conftest verify -p policy
@@ -60,6 +66,10 @@ jobs:
   # Runs only once the repository variables from lesson 9 are set.
   plan:
     needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, prod]
     if: >-
       github.event_name == 'pull_request' && vars.AWS_ROLE_ARN != '' &&
       github.event.pull_request.head.repo.full_name == github.repository
@@ -81,12 +91,16 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Init
-        run: terraform init -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" -backend-config="region=${{ vars.AWS_REGION }}"
+        run: >-
+          terraform init
+          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="region=${{ vars.AWS_REGION }}"
+          -backend-config=envs/${{ matrix.env }}.s3.tfbackend
 
       - name: Plan
         run: |
-          terraform plan -lock=false -no-color -out=tfplan | tee plan.txt
-          { echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          terraform plan -lock=false -no-color -var-file=envs/${{ matrix.env }}.tfvars -out=tfplan | tee plan.txt
+          { echo '### ${{ matrix.env }}'; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install conftest
         run: |
@@ -100,13 +114,19 @@ jobs:
           conftest test plan.json -p policy
 
   # Merges to master: plan again and apply, after a reviewer approves the "sandbox" environment.
+  # dev first; prod only after dev succeeds and someone approves the "production" environment.
   apply:
     needs: check
     if: github.event_name == 'push' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
-    environment: sandbox
+    strategy:
+      max-parallel: 1 # run dev, then prod
+      fail-fast: true # a failed dev apply cancels prod
+      matrix:
+        env: [dev, prod]
+    environment: ${{ matrix.env == 'prod' && 'production' || 'sandbox' }}
     concurrency:
-      group: terraform-apply
+      group: terraform-apply-${{ matrix.env }}
       cancel-in-progress: false # never kill an apply halfway
     permissions:
       contents: read
@@ -125,10 +145,14 @@ jobs:
           aws-region: ${{ vars.AWS_REGION }}
 
       - name: Init
-        run: terraform init -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" -backend-config="region=${{ vars.AWS_REGION }}"
+        run: >-
+          terraform init
+          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="region=${{ vars.AWS_REGION }}"
+          -backend-config=envs/${{ matrix.env }}.s3.tfbackend
 
       - name: Plan
-        run: terraform plan -no-color -out=tfplan
+        run: terraform plan -no-color -var-file=envs/${{ matrix.env }}.tfvars -out=tfplan
 
       - name: Install conftest
         run: |
