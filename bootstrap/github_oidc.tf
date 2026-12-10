@@ -62,3 +62,48 @@ resource "aws_iam_role_policy_attachment" "github_actions_power_user" {
   role       = aws_iam_role.github_actions[0].name
   policy_arn = "arn:aws:iam::aws:policy/PowerUserAccess"
 }
+
+# Read-only role for the nightly drift check (lesson 12). It can be assumed by workflows
+# running on the default branch, which is safe because it can't change anything.
+data "aws_iam_policy_document" "github_drift_trust" {
+  count = var.github_repository == null ? 0 : 1
+
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github[0].arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:${var.github_repository}:ref:refs/heads/master"]
+    }
+  }
+}
+
+resource "aws_iam_role" "github_drift" {
+  count = var.github_repository == null ? 0 : 1
+
+  name               = "tf-fundamentals-github-drift"
+  assume_role_policy = data.aws_iam_policy_document.github_drift_trust[0].json
+
+  tags = {
+    Name = "tf-fundamentals-github-drift"
+  }
+}
+
+resource "aws_iam_role_policy_attachment" "github_drift_read_only" {
+  count = var.github_repository == null ? 0 : 1
+
+  role       = aws_iam_role.github_drift[0].name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}

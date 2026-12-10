@@ -2,7 +2,27 @@
 
 Companion repo for the YouTube course **Terraform Fundamentals with Claude Code** — Course 1 of a four-part series (Terraform Fundamentals → Deploying Vibely to AWS with Terraform → Vault Fundamentals → Securing Vibely in Production with Vault).
 
+Every lesson also has a written guide in [`lessons/`](lessons/), so the course works as a self-paced text course too.
+
 This repo is a single, evolving sandbox project. Instead of a separate folder per lesson, the same Terraform configuration grows lesson over lesson, and every lesson's starting and ending state is marked with a git tag so you can jump to exactly where a video begins or ends.
+
+## What you build
+
+```
+modules/vpc   VPC, public subnets across AZs, internet gateway, routing
+modules/web   nginx on EC2 (IMDSv2, no SSH), security group rules
+bootstrap/    versioned + encrypted S3 state bucket, GitHub OIDC roles
+envs/         dev and prod: one root module, separate state
+tests/        13 terraform tests on a mocked AWS provider (no account needed)
+policy/       OPA/conftest rules on the plan, with their own unit tests
+.github/      lint → test → policy-checked plan on PRs → approved dev → prod; nightly drift check
+```
+
+Try it without an AWS account:
+
+```bash
+terraform init -backend=false && terraform test
+```
 
 ## Cloud provider
 
@@ -33,15 +53,16 @@ git checkout lesson-03-end     # see the finished result
 | 9 | [CI/CD for Terraform](lessons/09-ci-cd.md) | `lesson-09-start` / `lesson-09-end` |
 | 10 | [Policy as code](lessons/10-policy-as-code.md) | `lesson-10-start` / `lesson-10-end` |
 | 11 | [Multi-environment patterns](lessons/11-multi-environment.md) | `lesson-11-start` / `lesson-11-end` |
-| 12 | [Debugging drift & state corruption + wrap-up](lessons/12-drift-and-wrap-up.md) | — |
+| 12 | [Debugging drift & state corruption + wrap-up](lessons/12-drift-and-wrap-up.md) | `lesson-12-start` / `lesson-12-end` |
 
 Each lesson has a written guide in [`lessons/`](lessons/). Tags are added lesson by lesson as the course is produced.
 
 ## Requirements
 
-- [Terraform](https://developer.hashicorp.com/terraform/install) (latest stable)
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.10 or newer
 - An AWS account with a dedicated sandbox/learning IAM user (do not use root credentials or a production AWS account)
 - [Claude Code](https://claude.com/claude-code)
+- Optional, for lessons 7–10: [Graphviz](https://graphviz.org/) (`terraform graph`), [tflint](https://github.com/terraform-linters/tflint), [conftest](https://www.conftest.dev/)
 
 ## Working with Claude Code in this repo
 

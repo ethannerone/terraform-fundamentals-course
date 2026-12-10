@@ -1,0 +1,63 @@
+name: drift
+
+# Nightly: compare real infrastructure with state. Fails (and GitHub emails you) when
+# something was changed outside Terraform. Runs only once AWS_DRIFT_ROLE_ARN is set.
+on:
+  schedule:
+    - cron: "17 6 * * *" # 06:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  TF_IN_AUTOMATION: "1"
+  TF_INPUT: "0"
+
+jobs:
+  drift:
+    if: vars.AWS_DRIFT_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, prod]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DRIFT_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Init
+        run: >-
+          terraform init
+          -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+          -backend-config="region=${{ vars.AWS_REGION }}"
+          -backend-config=envs/${{ matrix.env }}.s3.tfbackend
+
+      # -refresh-only: report what changed in AWS, not what's pending in code.
+      # -detailed-exitcode: 0 = no drift, 1 = error, 2 = drift.
+      - name: Detect drift
+        run: |
+          set +e
+          terraform plan -refresh-only -detailed-exitcode -lock=false -no-color \
+            -var-file=envs/${{ matrix.env }}.tfvars > drift.txt
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            { echo "### Drift in ${{ matrix.env }}"; echo '```'; cat drift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Drift detected in ${{ matrix.env }}. See the job summary."
+          elif [ "$code" -eq 0 ]; then
+            echo "No drift in ${{ matrix.env }}." >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat drift.txt
+          fi
+          exit "$code"

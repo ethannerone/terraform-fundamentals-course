@@ -61,6 +61,10 @@ resource "aws_instance" "this" {
   }
 
   lifecycle {
+    # A new Amazon Linux AMI should not silently replace a running server (lesson 12).
+    # Roll it deliberately: terraform apply -replace=module.web.aws_instance.this
+    ignore_changes = [ami]
+
     # Checked after the instance exists: catches a subnet that doesn't hand out public IPs.
     postcondition {
       condition     = self.public_ip != null && self.public_ip != ""
